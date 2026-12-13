@@ -63,5 +63,22 @@ GET /country/
 GET /country/3/
 
 
+# Send email (login required, sent from GEM OPM <opm@spc.int> via SendGrid)
+# Get a token first (never expires, same token every time):
+#   POST https://pacific-disaster-api.spc.int/partner_api/api-token-auth/
+#   {"username": "...", "password": "..."}
+#   200 {"token": "...", "expires_at": null}
+# To replace a token (old one stops working): python manage.py drf_create_token -r <username>
+
+POST /mailer/send/
+Authorization: Token <token>
+Content-Type: application/json
+
+{"recipients": ["someone@spc.int"], "subject": "Test", "message": "Hello"}
+
+# message can be plain text or HTML, up to 50 recipients.
+# 200 {"ok": true, "recipients": [...]}   502 {"ok": false, "error": "..."}
+
+
 Dates: YYYY-MM-DD or 2026-10-19T06:00:00Z (UTC). end_date includes the whole day.
 Add &format=json to get plain JSON in the browser.

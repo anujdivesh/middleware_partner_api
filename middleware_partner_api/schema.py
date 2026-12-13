@@ -7,7 +7,7 @@ REST API for the Pacific Disaster / PaRTnR2 partner platform.
 
 1. Get a token with `POST /partner_api/api-token-auth/` (form or JSON body with
    `username` and `password`). The response contains `token` and `expires_at`.
-   Tokens expire **2 days** after they are issued; request a new one after that.
+   Tokens do not expire (`expires_at` is null); calling it again returns the same token.
 2. Send it on every request: `Authorization: Token <token>`.
 
 In this page, click **Authorize**, choose `tokenAuth` and enter `Token <token>`

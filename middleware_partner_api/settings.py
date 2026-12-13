@@ -157,8 +157,9 @@ SPECTACULAR_SETTINGS = {
     'SWAGGER_UI_FAVICON_HREF': 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/favicon-32x32.png',
 }
 
-# Lifetime of tokens issued by /partner_api/api-token-auth/.
-API_TOKEN_LIFETIME = timedelta(days=int(os.getenv("API_TOKEN_LIFETIME_DAYS", "2")))
+# Lifetime of API tokens. 0 (the default) means tokens never expire.
+_token_lifetime_days = int(os.getenv("API_TOKEN_LIFETIME_DAYS", "0"))
+API_TOKEN_LIFETIME = timedelta(days=_token_lifetime_days) if _token_lifetime_days > 0 else None
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=1),  # Access token expiry time

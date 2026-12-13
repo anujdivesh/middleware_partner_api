@@ -79,11 +79,11 @@
     <pre>curl -X POST {{ base_url }}/partner_api/api-token-auth/ \
   -d "username=YOUR_USERNAME&amp;password=YOUR_PASSWORD"</pre>
     <p>Response:</p>
-    <pre>{"token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b", "expires_at": "2026-10-23T00:15:21Z"}</pre>
+    <pre>{"token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b", "expires_at": null}</pre>
     <h3>Then send it on every request</h3>
     <pre>Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b</pre>
-    <p class="note">Tokens expire <strong>2 days</strong> after they are issued. When a request
-      returns “Token has expired”, log in again to get a new one.</p>
+    <p class="note">Tokens do not expire. Keep yours secret; if it leaks, ask an admin to
+      replace it.</p>
   </section>
 
   <section class="card">

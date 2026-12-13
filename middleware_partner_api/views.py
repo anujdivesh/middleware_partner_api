@@ -22,18 +22,18 @@ class ObtainExpiringAuthToken(ObtainAuthToken):
         tags=["auth"],
         summary="Get an API token",
         description=(
-            "Exchange a username and password for a token. Tokens expire 2 days after "
-            "they are issued; calling this again before then returns the same token."
+            "Exchange a username and password for a token. Tokens do not expire "
+            "(`expires_at` is null); calling this again returns the same token."
         ),
         auth=[],
         responses=inline_serializer(
             "AuthTokenResponse",
-            fields={"token": serializers.CharField(), "expires_at": serializers.DateTimeField()},
+            fields={"token": serializers.CharField(), "expires_at": serializers.DateTimeField(allow_null=True)},
         ),
         examples=[
             OpenApiExample(
                 "Response",
-                value={"token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b", "expires_at": "2026-10-23T00:15:21Z"},
+                value={"token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b", "expires_at": None},
                 response_only=True,
             )
         ],
