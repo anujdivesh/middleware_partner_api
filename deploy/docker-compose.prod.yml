@@ -23,6 +23,8 @@ services:
       - DJANGO_ENV=production
       - POSTGRES_HOST=db
       - POSTGRES_PORT=5432
+      # API tokens never expire (overrides any value in .env).
+      - API_TOKEN_LIFETIME_DAYS=0
     volumes:
       - static_volume:/code/staticfiles
       - media_volume:/code/media
