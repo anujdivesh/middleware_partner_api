@@ -24,6 +24,12 @@ class RiskInformationListCreateView(ListCreateAPIView):
     # Needed for file upload
     parser_classes = (MultiPartParser, FormParser)
 
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        # ?defer_large_assets=true: large overlay rows come back without geometry
+        context["defer_large_assets"] = self.request.query_params.get("defer_large_assets") == "true"
+        return context
+
 
 class RiskInformationRetrieveView(RetrieveUpdateAPIView):
     queryset = RiskInformation.objects.all().select_related(
@@ -37,3 +43,13 @@ class RiskInformationRetrieveView(RetrieveUpdateAPIView):
 
     # multipart to replace the upload file; JSON for metadata-only PATCH
     parser_classes = (MultiPartParser, FormParser, JSONParser)
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        # Opt-in under its own name, ?defer_geometry=true, for a client that reads
+        # rows one by one and does not want the large overlay geometry with every
+        # page load. ?defer_large_assets=true is ignored here on purpose: the plain
+        # read by id is how a deferred row's full geometry is fetched, and a client
+        # passing the list's option along must not lose that geometry by accident.
+        context["defer_large_assets"] = self.request.query_params.get("defer_geometry") == "true"
+        return context
